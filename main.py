@@ -13,6 +13,11 @@ LABEL = (
     "zero patience. Handle with snacks and low expectations."
 )
 
+# The house gate: 1-180 characters, one line, at most 25 words.
+assert 1 <= len(LABEL) <= 180, "label outside the 1-180 character gate"
+assert "\n" not in LABEL, "label must be a single line"
+assert len(LABEL.split()) <= 25, "label over the 25-word limit"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
